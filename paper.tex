@@ -1,0 +1,467 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.26in,vmargin=1.08in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Maximal eigenvalues of flat two-tori},
+ pdfauthor={bigjokker},pdfsubject={A lattice point bound, the extremal shapes and sharp stability},
+ pdfkeywords={flat tori, extremal eigenvalues, lattice points, spectral geometry}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Maximal eigenvalues of flat two-tori\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.18}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\titleblock}[1]{\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\vspace{9pt}
+{\large bigjokker\par}
+\vspace{4pt}
+{\small Version 1.0.0 \enspace$\cdot$\enspace 26 December 2026\par}
+\end{center}}
+\begin{document}
+
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\ath}{\operatorname{artanh}}
+\newcommand{\Lk}{\Lambda_k}
+\newcommand{\Mk}{M_k}
+\titleblock{Maximal eigenvalues of flat two-tori}
+
+\noindent
+For a flat two-torus of area one, how large can the hundredth
+eigenvalue be? The answer is
+$4\pi^2\cdot 50^2/\sqrt{50^2-1/4}$. A nearly rectangular torus
+attains it. In its parallelogram the upper short side is shifted
+by half its length against the lower one. We give
+a single proof for every index and determine exactly how close a
+near maximizer must be to the optimal shape.
+
+\section{The extremal shape}\label{statement}
+List the positive eigenvalues of the nonnegative Laplacian on
+functions, with multiplicities. The two signs of each frequency
+give equal entries. Write
+\[
+ \Lk(T)=\frac{\area(T)}{4\pi^2}\lambda_{2k}(T)
+       =\frac{\area(T)}{4\pi^2}\lambda_{2k-1}(T),
+ \qquad \Mk=\sqrt{k^2-\tfrac14}.
+\]
+
+\begin{thm}\label{maximum}
+For every integer $k\ge1$, the maximum of $\Lk$ over flat two-tori
+is $k^2/\Mk$. There is one maximizing shape, represented by the
+lattice with basis $(1,0),(\tfrac12,\Mk)$. The maximizing eigenvalue
+has multiplicity six: it fills positions $2k-1$ to $2k+4$ of the
+positive list.
+\end{thm}
+
+For the positive indices $2k-1,2k$, Kao, Lai and Osting obtained
+this value on the reduced shapes $\alpha+iB$ of
+Section~\ref{region} with $\alpha^2+B^2\ge(k-1)^2$. This
+restriction is automatic for $k=1,2$. Their Remark~3.5 asks about
+removing it \cite[Proposition 3.3 and Remarks 3.4--3.5]{klo}.
+Lagac\'e studied the degeneration of the optimizers \cite{lag}.
+Kao, Osting and Turner discuss the candidate in the context of
+higher-dimensional tori \cite[preprint, eq.~(5)]{kot}. We give a
+direct proof over all flat two-tori and describe the full region
+above each threshold from $k$ to the maximum. The restriction to
+flat metrics is essential to the argument, and nothing here
+concerns other Riemannian metrics on the torus.
+
+The key step is a count in an \emph{open} disk. As soon as
+the vectors strictly inside span the plane, there are too many of
+them for a maximum. The same count gives the whole region
+$\Lk\ge k$ and a sharp estimate in the hyperbolic metric on shapes.
+
+\pg
+\section{A disk with two independent interior vectors}\label{count}
+
+\begin{lemma}\label{row}
+Let a plane lattice have covolume $D$. Let $N$ be the number of
+nonzero pairs $\{v,-v\}$ in the open unit disk, counting all
+multiples separately. If the vectors inside span the plane, then
+\[
+                         (N+1)D>1.
+\]
+\end{lemma}
+\begin{proof}
+Take a shortest vector $(a,0)$ and complete it to a basis
+$(a,0),(u,h)$ with $0\le u\le a/2$, $h>0$. This uses primitivity,
+an integer shift and a possible reflection. Then $h\ge\sqrt3\,a/2$.
+The second vector is shortest off the horizontal axis. Indeed it
+minimizes length in its row and vectors at height at least $2h$ in
+absolute value are longer, as $3h^2\ge9a^2/4>u^2$. Since the interior vectors span the
+plane, some of them lie off the axis. Hence $u^2+h^2<1$: the
+second basis vector lies in the open disk.
+
+Put $t=1/h>1$ and $x=1/a\ge\sqrt3\,t/2$. Row zero contributes
+$\lceil x\rceil-1$ pairs. For $1\le j<t$ the row at height $jh$
+contributes at least
+\[
+                       2(x/t)\sqrt{t^2-j^2}-1
+\]
+pairs. Indeed the points of that row are spaced by $a$, and an
+open chord of length $\ell$ in these step units contains at least
+$\ell-1$ of them, even when both ends are points of the row.
+Taking only positive rows away from the axis counts each sign
+pair once.
+
+For $1<t<5/4$, $\sqrt{1-t^{-2}}>t-1$ by squaring. Row one
+contains the second basis vector, so it contributes at least one
+pair. By the chord bound it also contributes strictly more than
+$2x(t-1)-1$ pairs, hence more than $x(t-1)$ pairs whether that
+number is below one or at least one. With the
+$\lceil x\rceil-1\ge x-1$ pairs of row zero this gives
+$N+1>xt=1/D$.
+
+For $t\ge5/4$ take $m=\lfloor t-1/4\rfloor$, so that $m\ge1$ and
+$m+\tfrac14\le t<m+\tfrac54$. The first $m$ positive rows give
+\[
+ N+1\ge xt+\frac{x}{t}G_m(t)-m,\qquad
+ G_m(t)=t-t^2+2\sum_{j=1}^m\sqrt{t^2-j^2}.
+\]
+We claim $G_m(t)>2m/\sqrt3$ for every $m\ge1$ and
+$m+\tfrac14\le t<m+\tfrac54$, by induction on $m$. For $m=1$ both
+$t-t^2$ and $\sqrt{t^2-1}$ are concave on $[5/4,9/4]$, so $G_1$ is
+concave there. Its endpoint values $19/16$ and
+$\sqrt{65}/2-45/16$ both exceed $2/\sqrt3$. For $m\ge2$ the point
+$t-1$ lies in $[(m-1)+\tfrac14,(m-1)+\tfrac54)$, where the case
+$m-1$ applies. Compare each term $j\ge2$ of $G_m(t)$ to term $j-1$
+of $G_{m-1}(t-1)$. The radicands differ by $2(t-j)>0$, so
+\[
+ G_m(t)-G_{m-1}(t-1)\ge2(\sqrt{t^2-1}-(t-1))
+      \ge 2(\sqrt3-1)>2/\sqrt3 .
+\]
+Here $t\ge9/4$ and the middle expression increases with $t$.
+With the case $m-1$ at $t-1$ this proves the claim. Finally
+$x/t\ge\sqrt3/2$ gives $N+1\ge xt+(x/t)G_m(t)-m>xt=1/D$.
+\end{proof}
+
+\pg
+\section{From the disk to the spectrum}\label{normalization}
+
+Write $T=\R^2/\Gamma$ with its Euclidean metric. Fourier
+characters indexed by $v\in\Gamma^*$ have eigenvalues
+$4\pi^2|v|^2$, where the dual uses integer pairings.
+The covolume of $\Gamma^*$ is $1/\area(T)$. Moreover a plane
+lattice and its dual have the same shape. Rotating a basis
+through a right angle, dividing by its oriented area, and
+exchanging the vectors with a sign change gives a dual basis.
+
+\begin{proof}[Proof of Theorem~\ref{maximum}]
+Let $R$ be the radius of the $k$th nonzero pair of $\Gamma^*$.
+Divide the frequency lattice by $R$. Its covolume and the count
+of its pairs strictly inside the unit disk satisfy
+\[
+       D=\frac{1}{R^2\area(T)}=\frac{1}{\Lk(T)},\qquad N\le k-1.
+\]
+If $D>1/k$, then $\Lk<k<k^2/\Mk$. Otherwise $(N+1)D\le kD\le1$,
+and Lemma~\ref{row} puts every interior vector on a single line.
+In the reduced basis of its proof $a\le1$, because the shortest
+vector is no longer than pair $k$, which now has length one. Also
+$a\ge1/k$, since otherwise the $k$ multiples $(ja,0)$ with
+$1\le j\le k$ would lie inside. The second vector satisfies
+$u^2+h^2\ge1$. Indeed, if $a<1$ the shortest vector is inside, so
+the single line is the horizontal axis and $(u,h)$, which lies off
+it, is not inside. If $a=1$ nothing is inside, and reduction gives
+$u^2+h^2\ge a^2=1$. Consequently
+\[
+    D^2=a^2 h^2\ge a^2(1-u^2)
+       \ge a^2(1-a^2/4)\ge \frac{1}{k^2}\left(1-\frac{1}{4k^2}\right).
+\]
+The last comparison is strictly increasing in $a$ up to $1$.
+Equality forces $a=1/k$, $u=a/2$ and $h=\Mk/k$.
+
+Conversely, multiply that basis by $k$. This gives the basis
+$(1,0),(\tfrac12,\Mk)$: the second generator has horizontal
+component one half of the first generator's length. Below radius
+$k$ lie only the first $k-1$ horizontal pairs. At radius $k$ the
+representatives are
+\[
+       (k,0),\qquad (1/2,\Mk),\qquad (-1/2,\Mk).
+\]
+All higher rows have height at least $2\Mk>k$ in absolute value.
+This proves attainment, multiplicity and uniqueness. The six
+entries are the positions $2k-1$ to $2k+4$ of the positive list, so
+$\Lk=\Lambda_{k+1}=\Lambda_{k+2}$ there, and only $\Lk$ is at its
+own maximum. For $k=1$ the maximizing
+torus is the hexagonal one, with a sixfold first eigenvalue.
+\end{proof}
+
+\op{Sharpness of the disk lemma}
+Take $a=1/\ell$, $u=0$, $h=\sqrt{1-1/(4\ell^2)}$ for integers
+$\ell\ge2$. There are $\ell-1$ horizontal pairs strictly inside,
+and one vertical pair. Thus $(N+1)D=(1+1/\ell)h$ tends to one, so no constant larger
+than one can replace the right side of Lemma~\ref{row}.
+The rank condition matters. At the maximizing shape normalized as
+above, $(N+1)D=\Mk/k<1$.
+
+\pg
+\section{All shapes above the threshold}\label{region}
+Use coordinates $z=\alpha+iB$ for the lattice generated by $1,z$,
+up to scaling, rotation and reflection. Taking a reduced basis
+gives the domain
+\[
+    0\le\alpha\le\tfrac12,\qquad B>0,\qquad
+                    \alpha^2+B^2\ge1.
+\]
+Thus $B\ge\sqrt3/2$. A shortest vector and a reduced complement give these
+coordinates. In the other direction the shortest horizontal
+length is one and the shortest length off the axis is $|z|$.
+Indeed $2B>|z|$ throughout this domain. We let
+$\mathbb Z+\mathbb Zz$ serve as the frequency lattice. The torus then
+has area $1/B$, and $\Lk(z)=R_k^2/B$ with $R_k$ the radius of the
+$k$th nonzero pair.
+
+\begin{thm}\label{superlevel}
+Fix $k\le L\le k^2/\Mk$. Put $H=k^2/L$ and $J=\sqrt{k^2-H^2}$.
+The shapes with $\Lk\ge L$ are precisely
+\[
+ J\le\alpha\le\tfrac12,\quad f(\alpha)\le B\le H,\qquad
+ f(\alpha)=
+ \begin{cases}
+    \sqrt{1-\alpha^2} & k=1,\\[2pt]
+    (L+\sqrt{L^2-4\alpha^2})/2 & k\ge2.
+ \end{cases}
+\]
+\end{thm}
+\begin{proof}
+For $k=1$, $\Lambda_1=1/B$, so the formula is immediate.
+For $k\ge2$ draw the open disk of radius $\sqrt{LB}$ on the
+lattice $1,z$. The condition is that fewer than $k$ pairs lie
+inside. After rescaling to unit radius the covolume is $1/L$.
+Lemma~\ref{row} rules out two independent interior vectors.
+Hence the condition is equivalent to
+\[
+                    LB\le k^2,\qquad LB\le B^2+\alpha^2.
+\]
+Indeed the first inequality limits the horizontal pairs and
+the second excludes every other row. If the second fails, the
+disk contains both basis vectors, since $|z|\ge1$.
+
+The smaller root in $B$ is at most $\alpha<B$. The larger
+is $f(\alpha)$, which automatically satisfies the reduced
+domain condition since $f(\alpha)\ge L/2\ge1$. Finally
+$H\ge L/2$ and $LH=k^2$, so $f(\alpha)\le H$ holds exactly
+when $\alpha\ge J$. All inequalities include equality since
+we counted in the open disk.
+\end{proof}
+
+On the set where $\Lk\ge k$ the value itself is
+$\Lk(z)=\min(k^2,\alpha^2+B^2)/B$. Indeed Lemma~\ref{row} puts the
+pairs strictly inside the radius of pair $k$ on the horizontal
+axis, so that radius is $\min(k,|z|)$. For $L=k$ the regions lie
+in \mbox{$k-\tfrac12<B\le k$} for $k\ge2$ and in
+\mbox{$\sqrt3/2\le B\le1$} for $k=1$. So they are pairwise
+disjoint, and a single flat two-torus can satisfy $\Lk\ge k$ for at
+most one positive integer $k$. The diagram described in
+Section~\ref{checks} draws the region for $k=3$, $L=3.012$.
+
+\pg
+\section{Sharp distance to the maximizing torus}\label{stab}
+Give the upper half-plane its metric $|dz|/\Im z$. On shapes
+minimize the distance over changes of integral basis and
+reflection. Write $d$ for this quotient distance.
+
+\begin{thm}\label{distance}
+With the notation of Theorem~\ref{superlevel} and
+$z_*=\tfrac12+i\Mk$, the sharp bound is
+\[
+   \max_{\Lk(z)\ge L} d(z,z_*)=
+         \ath\!\left(\frac1{2k}\right)-\ath\!\left(\frac{J}{k}\right).
+\]
+It is attained at $J+iH$.
+\end{thm}
+
+\begin{proof}
+Write $M=\Mk$. First use the distance before the quotient, so
+\[
+  2M\cosh d_{\rm hyp}(z,z_*)=
+     \frac{(\alpha-1/2)^2+B^2+M^2}{B}.
+\]
+For fixed $B$, take the smallest allowed $\alpha$. If $k\ge2$,
+this puts $\alpha=\sqrt{LB-B^2}$, since $H\le L$. The right hand
+side becomes $L+(k^2-\alpha)/B$, with derivative
+$(LB/(2\alpha)-k^2)/B^2$. Its sign can only go from negative to
+positive as $B$ increases, since $\alpha^2=B(L-B)$ decreases for
+$B\ge L/2$. So on the closed interval
+$D_0\le B\le H$, where $D_0=f(1/2)$, this continuous function
+decreases and then increases, and its maximum is attained at an
+endpoint. At the top threshold the interval collapses to the point
+$B=\Mk$.
+
+At the endpoints $\tfrac12+iD_0$ and $J+iH$ the quantity
+$2M(\cosh d_{\rm hyp}-1)$ is the first and the last term of
+\[
+ \frac{(M-D_0)^2}{D_0}\le\frac{(1/2-J)^2}{3D_0}
+        \le\frac{(1/2-J)^2+(H-M)^2}{H}.
+\]
+These inequalities hold because $f(1/2)=D_0$, $f(J)=H$,
+$|f'|\le1/\sqrt3$, $D_0\le M\le H$ and $3D_0>H$. This selects
+$B=H$.
+For $k=1$ take $\alpha=\sqrt{1-B^2}$. The expression
+$(2-\alpha)/B$ increases with $B$ since its derivative is
+$(1/\alpha-2)/B^2$. Again the endpoint is $J+iH$.
+
+Both endpoints $z_*,J+iH$ lie on the circle $|z|=k$.
+Its arc is a geodesic. At abscissa $s$ its line element is
+$k\,ds/(k^2-s^2)$, giving the claimed difference of inverse
+hyperbolic tangents. The plain distance equals the quotient
+distance at every point $z=\alpha+iB$ of the region, so the bound
+is attained at $J+iH$. Indeed every image of $z_*$ under the
+changes of basis and reflection above has height $M/q$ with
+$q=|cz_*+d'|^2=d'^2+cd'+k^2c^2$ for integers $c,d'$. If $q\ge2$,
+its distance from $z$ is at least the vertical distance
+$\log(2B/M)$. For $k=1$ we have $B\ge M$, so this is at least
+$\log2>\ath(1/2)$. For $k\ge2$ we have
+$B\ge D_0\ge(k+\sqrt{k^2-1})/2$ and $M<k$, so $2B/M>1+\sqrt3/2$
+and $\log(1+\sqrt3/2)>\ath(1/4)$. In both cases the bound just
+proved is smaller. If $q=1$, the image has height $M$ and real
+part in $\tfrac12+\mathbb Z$ by the integral fractional linear
+formula, and for $0\le\alpha\le\tfrac12$ none of these points is
+closer to $z$ than $z_*$.
+\end{proof}
+
+\pg
+\section{How often does this happen?}\label{frequency}
+The normalized invariant measure on shapes is
+\[
+      d\mathbb P=\frac6\pi\,\frac{d\alpha\,dB}{B^2}.
+\]
+Indeed the reduced domain has hyperbolic area
+$\int_0^{1/2}(1-\alpha^2)^{-1/2}\,d\alpha=\pi/6$.
+Its interior gives one representative per shape. There the
+shortest pair is unique and so is its reduced complement up to
+sign. The boundary has area zero.
+
+\begin{cor}\label{probability}
+For $k\le L\le k^2/\Mk$ the upper tail of $\Lk$ is
+\[
+       \mathbb P(\Lk\ge L)=\frac6\pi
+       \int_J^{1/2}\left(\frac{1}{f(\alpha)}-\frac{1}{H}\right)d\alpha.
+\]
+As $k\to\infty$,
+\[
+  \mathbb P(\Lk\ge k)\sim\frac{1}{4\pi k^3},\qquad
+  \mathbb P\big(8k(\Lk-k)\ge s\,\big|\,\Lk\ge k\big)
+       \longrightarrow 1-3s+2s^{3/2}
+\]
+for each $0\le s\le1$.
+\end{cor}
+\begin{proof}
+Integrate the vertical intervals in Theorem~\ref{superlevel}.
+For $L=k+s/(8k)$ we have $L\le k^2/\Mk$ by
+$(1-u)^{-1/2}\ge1+u/2$. Now $J\to\sqrt{s}/2$ and
+\[
+ f(\alpha)=k+\frac{s/8-\alpha^2}{k}+O(k^{-3}),\qquad
+ H=k-\frac{s}{8k}+O(k^{-3}).
+\]
+These are Taylor expansions of the exact expressions
+$f(\alpha)=(L+\sqrt{L^2-4\alpha^2})/2$ and $H=k^2/L$. For $k\ge2$
+we have $0\le4\alpha^2/L^2\le1/4$, and Taylor's theorem makes the
+errors uniform for $0\le\alpha\le1/2$. Thus
+\[
+   k^3\mathbb P(\Lk\ge L)\ \longrightarrow\
+     \frac6\pi\int_{\sqrt s/2}^{1/2}(\alpha^2-s/4)\,d\alpha
+      =\frac{1-3s+2s^{3/2}}{4\pi}.
+\]
+Take $s=0$, then divide by that case.
+\end{proof}
+
+The limit law has density $3(1-\sqrt s)$ on $[0,1]$ and mean
+$3/10$. For finite $k$ the rescaled variable $8k(\Lk-k)$ reaches
+$8k(k^2/\Mk-k)=1+3/(16k^2)+O(k^{-4})$ at the maximizer, slightly
+above one.
+
+For direct evaluation, a primitive of $1/f$ for $k=1$ is
+$\arcsin\alpha$. For $k\ge2$ set $\theta=\arcsin(2\alpha/L)$.
+The substitution gives the primitive $\theta-\tan(\theta/2)$.
+
+\pg
+\section{Checks and interpretation}\label{checks}
+
+\op{Counting at a tie}
+For $k=3$ take the basis $(1,0),(1/2,\sqrt{35}/2)$.
+The positive eigenvalues divided by $4\pi^2$ on the torus with
+this frequency lattice begin
+\[
+                     1,1,\ 4,4,\ 9,9,9,9,9,9 .
+\]
+The third pair begins at position five. Multiplication by the
+torus area gives $\Lambda_3=18/\sqrt{35}$. The same torus
+has $\Lambda_4=\Lambda_5=18/\sqrt{35}$, well below their
+respective maxima. This explains the use of the open disk.
+
+\op{A sharp stability rate}
+At the lower threshold $L=k$, the farthest point of the region
+is the rectangle $ik$. At the upper threshold the region shrinks
+to $z_*$. Between the thresholds the derivative of the maximal
+distance in Theorem~\ref{distance} is $-k/(LJ)$. Hence for
+fixed $k$ the sharp distance bound at deficit $\eta$ is
+\[
+ \max_{\Lk(z)\ge k^2/\Mk-\eta}d(z,z_*)
+        =\frac{2\Mk}{k}\,\eta+O_k(\eta^2)
+                    \qquad(\eta\downarrow0).
+\]
+This measures the deficit after dividing the area-normalized
+eigenvalue by $4\pi^2$. It allows changes of basis on the torus.
+
+\op{The diagram}
+The file \texttt{shapes.svg} is distributed beside this paper, at
+\begin{center}
+\texttt{maximal-eigenvalues-flat-two-tori-1.0.0/shapes.svg}
+\end{center}
+in the archive, and \texttt{diagram.py} redraws it from the
+equations. No proof depends on it. Its left panel shows the
+frequency lattice of the maximizing torus for $k=3$, with four
+nonzero vectors strictly inside the circle of radius three and six
+on it. Its right panel draws the region of
+Theorem~\ref{superlevel} for $k=3$, $L=3.012$, with $z_*$ and the
+farthest shape $J+iH$ marked. The two panels use different units,
+and the right panel enlarges the vertical scale.
+
+\op{Verification and disclosure}
+All proofs are on the page. The optional program
+\texttt{check.py} in the archive tests the normalizations, the
+count and examples of equality in exact arithmetic. The author
+used AI assistance for discovery, proof development, independent
+checks and writing. This article had internal AI-assisted review
+only; it has no independent human referee report. The paper is
+licensed under CC BY 4.0 and the programs under the MIT License.
+
+\pg
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{klo} C.-Y. Kao, R. Lai and B. Osting,
+Maximization of Laplace--Beltrami eigenvalues on closed Riemannian
+surfaces, \emph{ESAIM Control Optim. Calc. Var.} \textbf{23}
+(2017), 685--720. \doi{10.1051/cocv/2016008}.
+\bibitem{lag} J. Lagac\'e, Eigenvalue optimisation on flat tori and
+lattice points in anisotropically expanding domains,
+\emph{Canad. J. Math.} \textbf{72} (2020), 967--987.
+\doi{10.4153/S0008414X19000130}.
+\href{https://arxiv.org/abs/1809.01469}{arXiv:1809.01469}.
+\bibitem{kot} C.-Y. Kao, B. Osting and J.\,C. Turner,
+Flat tori with large Laplacian eigenvalues in dimensions up to eight,
+\emph{SIAM J. Appl. Algebra Geom.} \textbf{7} (2023), 172--193.
+\doi{10.1137/22M1478823}. \href{https://arxiv.org/abs/2202.08351}{arXiv:2202.08351}.
+\end{thebibliography}
+\endgroup
+\end{document}

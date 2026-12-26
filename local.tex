@@ -1,0 +1,834 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.30in,vmargin=1.08in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Local maxima of eigenvalues on flat two-tori},
+ pdfauthor={bigjokker},pdfsubject={The second peak and an exact range of high local maxima},
+ pdfkeywords={flat tori, spectral optimization, local maxima, spectral multiplicity, quadratic forms}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Local maxima on flat two-tori\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.43}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\opq}[1]{\smallskip\noindent{\color{accent}\bfseries #1}\enspace}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\titleblock}[1]{\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\vspace{9pt}
+{\large bigjokker\par}
+\vspace{4pt}
+{\small Version 1.0.0 \enspace$\cdot$\enspace 26 December 2026\par}
+\end{center}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sg}{\sigma}
+\newcommand{\rv}[1]{R_{#1}}
+\newcommand{\Lam}{\Lambda_k}
+\newcommand{\ar}{\operatorname{Area}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\dd}{\operatorname{dist}}
+\begin{document}
+\titleblock{Local maxima of eigenvalues on flat two-tori}
+\noindent
+Among the shapes of flat two-tori, which ones locally
+maximize a given eigenvalue? We determine the second
+highest local maximum for every index where it exists.
+Two different shapes tie for second place at the ninth and
+tenth positive eigenvalues. At every other index the
+second shape, if present, is unique.
+
+We also give an explicit list of all local maxima above
+a sharp linear threshold. Its size grows linearly with
+the index. The proof uses a strict angle test at a multiple
+eigenvalue and a count on parallel rows of a lattice.
+All theorems are proved without numerical enumeration.
+
+\section{The first two values}\label{peaks}
+
+Count positive Laplace eigenvalues with multiplicities.
+We work up to isometry and scaling, including reflections.
+Use the normalization
+\[
+      \Lam(T)=\frac{\ar(T)}{4\pi^2}\lambda_{2k}(T)
+             =\frac{\ar(T)}{4\pi^2}\lambda_{2k-1}(T).
+\]
+Represent a shape by a reduced basis $(1,0),(\alpha,B)$
+of its frequency lattice, up to scale. Thus
+$0\le\alpha\le1/2$ and $\alpha^2+B^2\ge1$.
+
+\begin{thm}\label{second}
+Every local maximum is strict. The highest value is
+$k^2/\sqrt{k^2-1/4}$, uniquely at
+$(\alpha,B)=(1/2,\sqrt{k^2-1/4})$. It is the only local
+maximum for $k=1,2$.
+For $k\ge3$, put $n=k-1$. The following list gives the
+second distinct value among local maxima and all its shapes.
+\[
+ \begin{array}{ccl}
+ \toprule
+ k & \text{second value}&(\alpha,B)\\
+ \midrule
+ 3\ \text{or}\ k\ge6 & n^2/\sqrt{n^2-1} &(0,\sqrt{n^2-1})\\[2pt]
+ 4 & 2\sqrt3 &(1/2,\sqrt3/2)\\[2pt]
+ 5 & 16/\sqrt{15} &(0,\sqrt{15}),\ (1/4,\sqrt{15}/4)\\
+ \bottomrule
+ \end{array}
+\]
+\end{thm}
+
+\pg
+\section{The full list above a threshold}\label{high}
+
+Let $c=\sqrt3-1$ and $\gamma=1/c=(1+\sqrt3)/2$.
+Let $r_0$ be the unique solution in $(0,1)$ of
+\[
+              (1+r_0)\sqrt{1-r_0^2/4}=\gamma ,
+        \qquad \omega=\frac{r_0}{1+r_0}=0.282237\ldots .
+\]
+
+\begin{thm}\label{band}
+The local maxima with $\Lam>c(k+1)$ are as follows.
+For each integer $1\le l<\omega(k+1)$ take $p=k+1-l$ and
+\[
+   B=\sqrt{p^2-l^2/4},\qquad
+   \alpha=\begin{cases}0& l\ \text{even},\\1/2&l\ \text{odd}.\end{cases}
+   \qquad \Lam=\frac{p^2}{B}.
+\]
+These values decrease strictly with $l$. For $k=10$
+append the hexagonal shape $(1/2,\sqrt3/2)$ at value
+$14/\sqrt3$, below the three listed values. There are no
+other exceptions.
+\end{thm}
+
+The number of listed shapes is
+$\fl{\omega(k+1)}$ plus one at $k=10$. Indeed $\omega$
+is irrational since otherwise the defining equation would
+make $\gamma^2$ rational. The list is empty for $k=1,2$,
+where even the global maxima $2/\sqrt3$ and $8/\sqrt{15}$ lie
+below $c(k+1)$. At $k=100$ this gives 28 shapes. For $k=10$ the four shapes above the
+threshold have values, in decreasing order,
+\[
+  \frac{200}{\sqrt{399}},\qquad \frac{81}{\sqrt{80}},
+  \qquad \frac{128}{\sqrt{247}},\qquad \frac{14}{\sqrt3}.
+\]
+The last value exceeds $11c$ by less than $0.031$.
+
+\op{Sharpness}
+Infinitely many other local maxima approach $c(k+1)$
+from below with difference tending to zero.
+Lowering the threshold by any fixed positive amount
+would therefore bring in other shapes for infinitely many
+indices.
+
+\op{What has to be proved}
+The first part of the argument works at a single shell of
+equal lengths. It yields both the strict angle test and
+the formula in Theorem~\ref{band}. The central estimate
+controls every shape for which the disk meets more rows.
+The only possible exception has nine pairs strictly inside. At the
+end we describe an integer algorithm for \emph{all} local
+maxima, including the ones below threshold.
+
+\pg
+\section{Shapes and shells}
+
+For $T=\R^2/L$ the Fourier characters have frequencies in
+$L^*$ and eigenvalues $4\pi^2|v|^2$. The covolume of
+$L^*$ is $1/\ar(T)$. Count each pair $v,-v$ once, including
+all nonzero multiples. If $\rho$ is the $k$th positive
+length in a lattice of covolume $D$ similar to $L^*$, then
+\[
+                         \Lam=\rho^2/D.
+\]
+In the plane $L$ and $L^*$ have the same shape, by a
+quarter turn followed by scaling.
+
+\op{Reduction}
+A shortest vector is primitive. Scale it to unit length,
+complete it to a basis and subtract a nearest integer
+multiple of the first vector from the second. Reflections
+and signs give $(1,0),(\alpha,B)$ as in Section~\ref{peaks}.
+In particular $B\ge\sqrt3/2$.
+The second vector is shortest off the first line.
+Indeed a vector of height at least $2B$ is longer, since
+$4B^2>B^2+1/4$. Thus $B$ is the covolume after normalizing
+the minimum, and $\alpha$ is determined by $B$ and the
+second successive minimum. This proves uniqueness,
+including on the boundary.
+
+\op{Continuity}
+Near any positive form, only finitely many integer
+vectors can have square below a fixed bound. Hence
+ordered lengths, the two successive minima and these
+reduced coordinates are continuous. Near a fixed form the
+second minimum is the least, over finitely many independent
+pairs of vectors, of the larger length in the pair. The coordinates
+therefore give the ordinary space of shapes, with its
+boundary included.
+
+\op{A partly observed tie}
+In any normalization let $N$ count the pairs strictly
+inside the circle of radius $\rho$. Let the circle itself
+contain $m$ pairs, in directions
+\[
+ \theta_1<\cdots<\theta_m<\theta_1+\pi,
+ \qquad \theta_{i+m}=\theta_i+\pi.
+\]
+The observed position within the shell is $s=k-N$.
+In particular $1\le s\le m$. The next test uses the
+\emph{entire} shell, even when $s=1$.
+
+\pg
+\section{A strict angle test}\label{angle}
+
+\begin{prop}\label{test}
+The shape is a local maximum if and only if
+\[
+               \theta_{i+s}-\theta_i<\pi/2
+                      \qquad(1\le i\le m).
+\]
+In that case the maximum is strict and $m>2s$.
+\end{prop}
+
+\begin{proof}
+Normalize $\rho=1$. Preserve covolume. Up to a rotation
+any sufficiently small deformation acts on squared
+lengths by a positive symmetric matrix of determinant one.
+This follows by taking the transpose times the matrix of
+the deformation. Conversely every such matrix occurs,
+by its positive square root. Away from the identity write
+it as
+\[
+     e^{uH}=I\cosh u+H\sinh u,\qquad u>0,
+\]
+where $H$ is symmetric with eigenvalues $1,-1$.
+Nearby shapes admit such small deformations by continuity
+of the reduced basis and rescaling.
+
+For $u$ small, only the indicated shell can supply the
+$k$th eigenvalue, by the gaps to the adjacent shells.
+On its unit vectors the new squares are
+$\cosh u+\sinh u\,v^tHv$. If fewer than $s$ directions
+have $v^tHv<0$, the $s$th square strictly increases,
+even when its linear term is zero.
+
+Conversely, if every $H$ gives at least $s$ strictly
+negative values, the $s$th smallest linear term has a
+strictly negative maximum over the compact set of $H$.
+All sufficiently small nontrivial deformations decrease
+the eigenvalue.
+
+As the eigendirections vary, the strict negative sets
+are exactly the open arcs of length $\pi/2$ on the circle
+of directions modulo $\pi$. Each must contain at least
+$s$ points. It suffices to start such an arc at each
+$\theta_i$, which gives the stated inequalities. Their
+sum gives $s\pi<m\pi/2$.
+\end{proof}
+
+The use of open arcs matters. An empty arc with a point
+at each end already contradicts maximality for $s=1$.
+
+\pg
+\section{When only one positive row meets the disk}\label{row}
+
+Use the reduced basis and put
+\[
+       x=\rho,\qquad t=\rho/B,\qquad \Lam=xt,\qquad
+       x/t=B\ge\sqrt3/2.
+\]
+We call the vectors with second coefficient $j$ row $j$.
+For $j>0$ the horizontal interval on row $j$ is centered
+at zero and the abscissae lie in $\Z+j\alpha$. Its half
+width, if $j\le t$, is
+$r_j=x\sqrt{1-j^2/t^2}$.
+
+\begin{prop}\label{ones}
+All local maxima with $t<2$ are given by the formula in
+Theorem~\ref{band} with the wider range
+\[
+                 p,l\ge1,\quad p+l=k+1,\quad l<\sqrt2\,p .
+\]
+\end{prop}
+
+\begin{proof}
+There is at most one horizontal boundary pair and at most
+two pairs from row one. Proposition~\ref{test} requires
+all three, and $s=1$. Thus $x=p$ is an integer, both row
+endpoints occur, and $2r_1=l$ is a positive integer.
+This gives the asserted $\alpha$ and $B$.
+There are $p-1$ horizontal pairs inside and $l-1$ from
+row one. The horizontal direction makes acute angles
+with the two nearest shell directions. The intervening
+gap is less than $\pi/2$ exactly when
+$B^2-l^2/4>0$, or $l<\sqrt2\,p$.
+
+Conversely these inequalities give a reduced shape
+($p=1$ gives the hexagon), with $t<\sqrt2$. The same
+count and angle test apply.
+\end{proof}
+
+Writing $r=l/p$, division of the value by $k+1$ gives
+$1/[(1+r)\sqrt{1-r^2/4}]$. Its derivative has the sign
+of $2r^2+r-4$. It decreases on $[0,1]$ and has only a minimum between
+$1$ and $\sqrt2$. Its values at both endpoints of this
+last interval are below $c$. This proves
+exactly the cutoff and the order claimed for these
+shapes in Theorem~\ref{band}.
+
+\pg
+\section{The estimate for several rows}\label{estimate}
+
+Here $x$ may be any positive radius in a reduced lattice,
+$t=x/B$, and $N$ counts pairs in the open disk.
+The estimate does not require the boundary to be occupied.
+
+\begin{thm}\label{several}
+Suppose $t\ge2$. Then
+\[
+                          xt<c(N+2)
+\]
+except possibly when $N=9$. In that case $xt\le14/\sqrt3$,
+with equality only on the hexagonal lattice at $x=\sqrt7$.
+\end{thm}
+
+Use $N_0=\ceil{x}-1$ horizontal pairs. Count all other
+pairs once on positive rows. For $1\le j\le t$,
+\[
+    N_j=\ceil{r_j+j\alpha}+\ceil{r_j-j\alpha}-1
+               \ \ge\ 2r_j-1
+\]
+when $r_j>0$. At tangency use $N_j=0$, still with the
+same inequality. Put
+\[
+  F_m(t)=t+2\sum_{j=1}^{m}\sqrt{t^2-j^2}-\gamma t^2
+                     \qquad (t\ge m).
+\]
+Every $F_m$ is strictly concave. The first $m$ positive
+rows give
+\[
+      N\ge\gamma xt+B F_m(t)-m-1.
+\]
+Consequently $F_m(t)>2(m-1)/\sqrt3$ suffices.
+
+\op{The interval $2\le t\le5/2$}
+The rounding surplus $N_1-(2r_1-1)$ is at least
+$\dd(2\alpha,\Z)$, by subtracting the two rounding
+errors. If $N_2=0$, this distance is at least $r_2$.
+Otherwise $N_2\ge\max(1,2r_2-1)\ge r_2$. Thus
+\[
+ N+2\ge x+2r_1+r_2.
+\]
+The concave function $F_1(t)+\sqrt{t^2-4}$ vanishes at
+$2$ and is positive at $5/2$. At $2$ equality in the
+count would require both $x$ and $2r_1=\sqrt3\,x$ integral.
+This proves the strict bound here.
+
+\pg
+\subsection*{Concavity and large heights}
+
+\op{Five direct comparisons}
+The last two columns are strict lower bounds at the
+endpoints.
+They can be checked by rounding each positive radical
+down to four decimal places and $\sqrt3$ in $\gamma$ up
+to $1.7321$. All terminating decimals here denote exact
+rationals.
+\[
+\begin{array}{cccc}
+\toprule
+ m & [a,b] & F_m(a)> & F_m(b)>\\
+\midrule
+ 2 &[2.5,2.8] &1.54&1.23\\
+ 3 &[3.15,3.9]&2.35&2.33\\
+ 4 &[4.1,5.1] &3.63&3.52\\
+ 5 &[5.1,6.1] &5.53&5.64\\
+ 6 &[6.1,7.1] &7.84&8.19\\
+\bottomrule
+\end{array}
+\]
+Each row exceeds the required $2(m-1)/\sqrt3$.
+Concavity covers the closed intervals between endpoints.
+
+\op{Continue the last row}
+Take $m\ge6$ and $m+0.1\le t\le m+1.1$. In passing from
+$F_m(t)$ to $F_{m+1}(t+1)$, match term $j$ with $j+1$.
+The radical increases by at least $(t-j)/(t+1)$, by
+rationalizing. The new first radical satisfies
+$\sqrt{t^2+2t}\ge t+t/(t+1)$. Thus
+\begin{align*}
+ F_{m+1}(t+1)-F_m(t)
+ &\ge 1+2t+\frac{2t+m(2t-m-1)}{t+1}-\gamma(2t+1)\\
+ &\ge (2-\sqrt3)t+1-\gamma-\frac{0.11}{t+1}\\
+ &> 2/\sqrt3 .
+\end{align*}
+The second inequality uses
+$m(2t-m-1)=t(t-1)-(t-m)(t-m-1)$.
+The last holds already at $6.1$, and the bound increases.
+Induction therefore covers every $t\ge4.1$.
+
+There remain just two short intervals around $3$ and $4$.
+
+\pg
+\subsection*{The two short intervals}
+
+Suppose $xt\ge cJ$ where $J=N+2$. We combine two simple
+lower bounds on the counts, first from $B\ge\sqrt3/2$
+and then from $x\ge cJ/t$.
+\[
+\begin{array}{cccc}
+\toprule
+ t & \text{rows} &\text{minimum counts}&(b_j)\\
+\midrule
+ {[2.8,3.15]} &0,1,2   &(2,4,3)&(232,440,359)\\
+ {[3.9,4.1]}  &0,1,2,3 &(3,6,5,4)&(178,346,311,239)\\
+\bottomrule
+\end{array}
+\]
+For the first bounds use the left endpoint in
+$x\ge\sqrt3\,t/2$ and $2r_j\ge\sqrt3\sqrt{t^2-j^2}$.
+Hence $J\ge11$ and $J\ge20$, respectively.
+
+The integers in the last column give the further bounds
+$N_j\ge\fl{b_j J/1000}$. Indeed
+\[
+ \frac{b_0}{1000}<\frac{c}{t},\qquad
+ \frac{b_j}{1000}<\frac{2c\sqrt{t^2-j^2}}{t^2}\quad(j>0).
+\]
+Check only the endpoints, since the latter expression
+increases up to $\sqrt2\,j$ and decreases afterwards.
+The inequalities are strict, so rounding down is valid
+even for integer products. The smallest margins are about
+$9\cdot10^{-5}$ for $b_2$ at $t=3.15$ and $3\cdot10^{-4}$ for $b_1$
+at $t=4.1$, so a check by hand needs five significant digits.
+
+\op{A check with small integers}
+Let $E(J)=\sum_j\fl{b_j J/1000}-J$. Necessarily
+$E(J)\le-2$. But $E$ is superadditive. The entries below
+are obtained by multiplying the displayed integers and
+discarding the last three digits.
+\[
+\begin{array}{ccl}
+\toprule
+\text{step }d&E(d)&\text{successive values of }E\\
+\midrule
+14 &0 & J=12,\ldots,25\\
+ & &-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1\\
+13 &0 & J=20,\ldots,32\\
+ & &-1,0,-1,0,0,-1,0,0,-1,1,1,0,0\\
+\bottomrule
+\end{array}
+\]
+For example $E(12)=2+5+4-12=-1$ in the first row.
+As $E(J+d)\ge E(J)$, only $J=11$ in the first interval
+remains, and no $J$ survives in the second.
+
+\pg
+\subsection*{The exception and its directions}
+
+At $J=11$ we must have $N=9$ with
+$(N_0,N_1,N_2)=(2,4,3)$ and no later interior pairs.
+Since $2r_1\le5$,
+\[
+ \sqrt3\sqrt{t^2-1}\le5,\qquad
+ xt\le\frac{5t^2}{2\sqrt{t^2-1}}
+      \le\frac{14}{\sqrt3}.
+\]
+Here $t\le\sqrt{28/3}$ and the middle expression is
+increasing for $t>\sqrt2$. Equality requires
+$B=\sqrt3/2$, hence $\alpha=1/2$ and $x=\sqrt7$.
+Here the four first-row interior points have first
+coordinates $-2,-1,0,1$ in the integral basis, and the
+three second-row points have $-2,-1,0$. With the two
+horizontal pairs these give exactly nine. This completes Theorem~\ref{several}.
+
+\opq{Which shapes give local maxima here?}
+Return to $x=\rho$, and suppose $xt>c(k+1)$ and $t\ge2$.
+Since $k\ge N+1$, Theorem~\ref{several} forces $N=9$. Also $k=10$
+by the upper bound. By the proof of Theorem~\ref{several},
+$xt\ge c(N+2)$ with $t\ge2$ forces $2.8\le t\le3.15$. We have
+\[
+ x<3,\qquad
+ r_1>\frac{11c\sqrt{t^2-1}}{t^2}>\frac73,
+\]
+using $x\le5t/(2\sqrt{t^2-1})$ and
+$2.8\le t\le\sqrt{28/3}$. Four interior points on row
+one now require $\alpha>1/3$, since otherwise all five
+abscissae from $-2+\alpha$ to $2+\alpha$ are interior.
+
+The only possible boundary vectors $(i,j)$ in lattice
+coordinates are therefore
+\[
+  (2,1),\ (-3,1),\ (1,2),\ (-3,2),\ (-1,3),\ (-2,3).
+\]
+Indeed rows one and two have the four and three nearest
+points inside, and row three has none. Row zero has no
+boundary point since $2<x<3$. All six vectors satisfy
+$i^2+ij+j^2=7$. Compare this form with
+\[
+           (7/x^2)\big((i+j\alpha)^2+j^2B^2\big).
+\]
+Both give $7$ on the boundary. Proposition~\ref{test}
+requires three distinct directions. The forms agree,
+since a nonzero binary quadratic has at most two projective
+zeros. Hence $x^2=7$ and the shape is hexagonal.
+Its sixfold rotations give gaps at most $\pi/3$, so it
+really is a strict local maximum.
+
+\pg
+\section{Sharpness and the second value}
+
+\op{End of the proof of Theorem~\ref{band}}
+At $k=10$ the one-row list has $l=1,2,3$. Its last value,
+$128/\sqrt{247}$, exceeds $14/\sqrt3$. This proves the
+announced order as well as the list.
+
+\op{An infinite sequence just below the threshold}
+Take positive odd integers $u,v$ determined by
+\[
+          u+v\sqrt3=(1+\sqrt3)(2+\sqrt3)^j,\quad j\ge1.
+\]
+Thus $u^2=3v^2-2$. Set $x=u/\sqrt3$, $B=x/2$,
+$\alpha=1/2$. These are reduced shapes with $t=2$ and
+$v-1<x<v$. There are $v-1$ horizontal pairs inside,
+$u-1$ pairs inside on row one, and none on row two.
+The boundary consists of both endpoints on row one and
+the tangent point on row two. The three directions are
+equally spaced modulo $\pi$.
+By Proposition~\ref{test} they give a strict local maximum
+at $k=u+v-1$. The gap
+\[
+                 c(k+1)-2x=c(v-x)
+\]
+is positive and tends to zero, since
+$v^2-x^2=2/3$.
+
+\op{The two highest values for $k\ge7$}
+A global maximum exists. The value is positive and
+continuous and tends to zero at the cusp, since
+$\rho\le k$. For $k\ge7$ the first two integers in
+Theorem~\ref{band} are $1,2$ because $8\omega>2$.
+They give exactly the first and second values in
+Theorem~\ref{second}. The extra hexagon at $k=10$ comes
+strictly later.
+
+\op{The six small indices}
+For $k=1,\ldots,6$ the allowed $l$ in
+Proposition~\ref{ones} run consecutively from $1$ up to
+$1,1,2,2,3,4$, respectively. Direct substitution puts
+$l=1$ first, then $l=2$ whenever present. We check on
+the next page exactly when a shape with $t\ge2$ can
+intervene.
+
+\pg
+\subsection*{Small indices with $t\ge2$}
+
+Suppose $N\le5$. We have $x\ge\sqrt3$, $N_0\ge1$ and
+$2r_1\ge3$, so $N_1\ge2$. This already requires $k\ge4$.
+
+If $N_1=2$, equality in $2r_1\ge3$ forces $t=2$ and
+$B=\sqrt3/2$, giving the hexagonal shape at $x=\sqrt3$.
+The boundary consists of three equally spaced directions
+modulo $\pi$. It gives a strict local maximum at $k=4$,
+of value $2\sqrt3$. This lies strictly between the
+$l=1$ and $l=2$ values there. Here $N=3$ and $m=3$, so $m>2s$
+excludes a local maximum on this shell at $k=5$ or $6$.
+
+Otherwise $N_1\ge3$, requiring $k\ge5$.
+For $k=5$ we need $N_0=1$ and $N_2=0$. Thus $x\le2$ and
+$r_2\le1/2$. It follows that
+\[
+           xt\le\frac{4x^2}{\sqrt{4x^2-1}}
+                    \le\frac{16}{\sqrt{15}}.
+\]
+The function is increasing here. Equality requires
+$x=2$, $r_2=1/2$ and $2\alpha=1/2$ since the open second
+row contains no point. This fixes $B=\sqrt{15}/4$.
+There are four boundary pairs, represented by
+\[
+       (2,0),\quad(-7/4,B),\quad
+                   (-1/2,2B),\quad(1/2,2B)
+\]
+in Euclidean coordinates. Their consecutive gaps modulo
+$\pi$ are acute. From the positive horizontal, the next three
+abscissae in angular order are $1/2,-1/2,-7/4$, with
+positive successive inner products up to the negative
+horizontal.
+Thus this second shape ties the rectangle.
+
+For $k=6$, when $x\le2$ the bound $xt\le 8/\sqrt3$
+suffices. For $x>2$ we must have $N_0=2,N_1=3,N_2=0$.
+Hence $\sqrt3 x\le2r_1\le4$ and $t\le8/\sqrt{15}$ from
+$r_2\le1/2$, since then $t\le4x/\sqrt{4x^2-1}$, which
+decreases for $x>2$. This gives $xt\le32/\sqrt{45}$. Both bounds
+are below $25/\sqrt{24}$. This completes
+Theorem~\ref{second}.
+
+\pg
+\section{Two shapes at the same height}\label{twofig}
+
+For $k=5$ the two shapes giving the second value are
+easy to compare directly. In each picture the radius is
+scaled to one. Open points are interior and filled points
+lie on the boundary. The cross marks the origin, which
+does not count.
+
+\begingroup
+\setlength{\unitlength}{1pt}
+\newcommand{\disk}{\color{ink}\thinlines
+\put(0,0){\makebox(0,0){\small$+$}}%
+\qbezier(72.000,0.000)(72.000,14.322)(66.519,27.553)%
+\qbezier(66.519,27.553)(61.039,40.785)(50.912,50.912)%
+\qbezier(50.912,50.912)(40.785,61.039)(27.553,66.519)%
+\qbezier(27.553,66.519)(14.322,72.000)(0.000,72.000)%
+\qbezier(0.000,72.000)(-14.322,72.000)(-27.553,66.519)%
+\qbezier(-27.553,66.519)(-40.785,61.039)(-50.912,50.912)%
+\qbezier(-50.912,50.912)(-61.039,40.785)(-66.519,27.553)%
+\qbezier(-66.519,27.553)(-72.000,14.322)(-72.000,0.000)%
+\qbezier(-72.000,0.000)(-72.000,-14.322)(-66.519,-27.553)%
+\qbezier(-66.519,-27.553)(-61.039,-40.785)(-50.912,-50.912)%
+\qbezier(-50.912,-50.912)(-40.785,-61.039)(-27.553,-66.519)%
+\qbezier(-27.553,-66.519)(-14.322,-72.000)(0,-72.000)%
+\qbezier(0,-72.000)(14.322,-72.000)(27.553,-66.519)%
+\qbezier(27.553,-66.519)(40.785,-61.039)(50.912,-50.912)%
+\qbezier(50.912,-50.912)(61.039,-40.785)(66.519,-27.553)%
+\qbezier(66.519,-27.553)(72.000,-14.322)(72.000,0)%
+}
+\begin{center}
+\begin{tabular}{cc}
+\begin{picture}(167,164)(-83,-82)
+\disk
+\put(18,0){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(-18,0){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(36,0){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(-36,0){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(54,0){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(-54,0){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(0,69.714){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(0,-69.714){\color{ink}\makebox(0,0){\large$\circ$}}%
+
+\put(72,0){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(-72,0){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(18,69.714){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(-18,-69.714){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(18,-69.714){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(-18,69.714){\color{accent}\makebox(0,0){\large$\bullet$}}%
+
+\end{picture}&
+\begin{picture}(167,164)(-83,-82)
+\disk
+\put(36,0){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(-36,0){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(9,34.857){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(-9,-34.857){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(27,-34.857){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(-27,34.857){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(45,34.857){\color{ink}\makebox(0,0){\large$\circ$}}%
+\put(-45,-34.857){\color{ink}\makebox(0,0){\large$\circ$}}%
+
+\put(72,0){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(-72,0){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(63,-34.857){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(-63,34.857){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(18,69.714){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(-18,-69.714){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(18,-69.714){\color{accent}\makebox(0,0){\large$\bullet$}}%
+\put(-18,69.714){\color{accent}\makebox(0,0){\large$\bullet$}}%
+
+\end{picture}\\
+\textbf{Rectangle} & \textbf{Rhombus} \\
+$(\alpha,B)=(0,\sqrt{15})$ & $(\alpha,B)=(1/4,\sqrt{15}/4)$\\
+\end{tabular}
+\end{center}
+\endgroup
+
+Both disks contain four interior pairs. On the left three
+of them are horizontal. On the right only one is. Before
+the common drawing scale is applied, the radii are $4$
+and $2$, respectively. Thus dividing the squared radius
+by the corresponding $B$ gives $16/\sqrt{15}$ in both
+cases. Yet the eigenvalue has multiplicity six on the
+left and eight on the right.
+
+\op{One step farther}
+A local maximum can persist at the next pair index.
+For example, on the hexagonal shell $i^2+ij+j^2=7$,
+six directions occur. Rotation by $\pi/3$ advances two
+places, so Proposition~\ref{test} works for $s=1,2$ and
+fails for $s=3$. The same shape at the same value therefore
+gives local maxima at $k=10$ and $k=11$.
+
+\pg
+\section{Enumerating all local maxima}\label{algorithm}
+
+The angle test yields a finite algorithm for any index.
+Here is the proof of completeness of \texttt{maxima.py}.
+The input $K$ is the last pair index requested.
+
+\op{Choose three directions}
+Normalize the shell radius to one. For a local maximum
+with $k\le K$, choose three distinct shell directions.
+In integral basis coordinates, choose signs and name
+their representatives $v,w,z$ so
+\[
+    p v+q w+r z=0,\qquad
+    1\le p\le q\le r,\qquad p+q>r .
+\]
+Here $p,q,r$ are the absolute determinants of the three
+opposite pairs of columns, without dividing by a common
+factor. The relation follows by minors. The strict triangle
+inequality follows since the physical vectors have norm one
+and are pairwise nonparallel. Each determinant times the
+covolume is the area of a parallelogram on two unit vectors,
+hence at most one. Thus $r\le\Lam\le K^2/\sqrt{K^2-1/4}<K+1$.
+
+\op{Recover a form}
+An integral basis change sends
+$v,w$ to $(d,0),(b,e)$ where $de=r$, $d,e>0$ and
+$0\le b<e$. Indeed send the primitive part of $v$ to
+the first axis, adjust orientation, then shear.
+Retain just the choices with integral $z$.
+Put $U=pq$, $V=r^2-p^2-q^2$. From $|z|=1$ the inner
+product of the first two physical vectors is $V/(2U)$.
+Inverting the two-column matrix gives the integral form
+\[
+ \begin{split}
+  Q(X,Y)&=U(eX-bY)^2+V(eX-bY)dY+Ud^2Y^2,\\
+       H&=Ur^2 .
+ \end{split}
+\]
+The three columns have square $H$. This constructs every
+candidate needed for the list, possibly many times.
+
+For example $p=q=r=1$ leads to $d=e=1$, $b=0$ and
+$Q=X^2-XY+Y^2$ with $H=1$. Its three shell pairs give
+the familiar hexagonal solution for $k=1$.
+
+\pg
+\subsection*{A small table and its verification}
+
+Write $Q=AX^2+PXY+CY^2$. Reduce by shearing to $|P|\le A$
+and swapping the axes if $C<A$. Every swap decreases the
+positive integer $A$, so the process terminates. Take $P$
+nonnegative by reflection, and divide $A,P,C,H$ by their
+common divisor. This removes duplicates by uniqueness of
+the reduced shape and specified radius.
+
+For $Y\ge0$ the disk test is
+\[
+        (2AX+PY)^2+(4AC-P^2)Y^2\le4AH.
+\]
+Only $X>0$ counts for $Y=0$. Integer square roots give
+all interior counts and the shell. Sort shell vectors by
+the signs of their determinants. Extend the order across
+$\pi$ by negating representatives. For each admissible $s$,
+require the inner product of every direction with the one
+$s$ places later to be positive, exactly as in
+Proposition~\ref{test}. This uses only integer signs.
+Values can be compared by $\Lam^2=4H^2/(4AC-P^2)$.
+In particular every local maximum has rational square.
+The square of $c(k+1)$ is irrational, so no local maximum
+can fall exactly on the threshold.
+
+\begin{center}\small
+\begin{tabular}{rrrr|rrrr}
+\toprule
+$k$&shapes&values&$t\ge2$&$k$&shapes&values&$t\ge2$\\
+\midrule
+1 &1&1&0& 7 &7 &6 &3\\
+2 &1&1&0& 8 &7 &7 &2\\
+3 &2&2&0& 9 &9 &7 &4\\
+4 &3&3&1&10 &11&11&5\\
+5 &4&3&1&11 &13&11&6\\
+6 &5&5&1&12 &13&11&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the middle count gives distinct values at local maxima.
+The column $t\ge2$ counts shapes. For example $k=5$
+has four shapes but only three distinct heights because
+of the tie on page~\pageref{twofig}. Run
+\texttt{python maxima.py 12} for the counts, or append
+\texttt{-{}-list} for the normalized integer forms.
+
+\pg
+\section{Context and reproducibility}
+
+Kao, Lai and Osting \cite[Section 3.3, Figure 4]{klo}
+study the eigenvalue functions on the reduced region
+and exhibit local maxima in addition to the global
+ones. Lagac\'e \cite{lag} considers the high-index
+optimization problem by counting lattice points.
+For geometric necessary conditions at a local optimum
+in general dimension see Kao, Osting and Turner
+\cite[Theorems 3.3 and 3.4]{kot}.
+
+The question here is how to order and recognize the
+local maxima in dimension two, including a specified
+position within a multiple eigenvalue. The companion
+article \emph{Maximal eigenvalues of flat two-tori}
+gives a shorter proof of the global maximum and studies
+the distance to the maximizing shape. No result from
+that article is needed here. It is distributed as
+\texttt{paper.pdf} beside this article.
+
+\op{Reproduction}
+All estimates and finite tables in the proofs can be
+checked by hand. The accompanying programs reproduce
+the enumeration and check the rational inequalities
+and rounding tables. Instructions are in
+\texttt{VERIFY.md}. No classification database or
+external solver is needed.
+
+\op{Disclosure}
+The author used AI assistance for discovery, proof
+development, checking and writing. This article had
+internal AI-assisted review only; it has no independent
+human referee report. The article is licensed under
+CC BY 4.0 and the programs under the MIT License.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{klo} C.-Y. Kao, R. Lai and B. Osting,
+Maximization of Laplace--Beltrami eigenvalues on closed Riemannian
+surfaces, \emph{ESAIM Control Optim. Calc. Var.} \textbf{23}
+(2017), 685--720. \doi{10.1051/cocv/2016008}.
+\bibitem{lag} J. Lagac\'e, Eigenvalue optimisation on flat tori and
+lattice points in anisotropically expanding domains,
+\emph{Canad. J. Math.} \textbf{72} (2020), 967--987.
+\doi{10.4153/S0008414X19000130}.
+\href{https://arxiv.org/abs/1809.01469}{arXiv:1809.01469}.
+\bibitem{kot} C.-Y. Kao, B. Osting and J.\,C. Turner,
+Flat tori with large Laplacian eigenvalues in dimensions up to eight,
+\emph{SIAM J. Appl. Algebra Geom.} \textbf{7} (2023), 172--193.
+\doi{10.1137/22M1478823}. \href{https://arxiv.org/abs/2202.08351}{arXiv:2202.08351}.
+\end{thebibliography}
+\endgroup
+\end{document}

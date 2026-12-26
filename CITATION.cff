@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the paper title, author and version. The edition also contains the companion article Local maxima of eigenvalues on flat two-tori."
+title: "Maximal eigenvalues of flat two-tori"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-26
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "An open-disk lattice point bound gives the area-normalized maximum at every positive eigenvalue index among flat two-tori. The article also determines the high superlevel sets, a sharp hyperbolic stability bound and an invariant-measure upper tail. The companion article Local maxima of eigenvalues on flat two-tori determines the second highest local maximum at every index where one exists, including a tie between a rectangle and a rhombus, and lists every local maximum above a sharp linear threshold, with a single hexagonal exception; a strict angle condition gives a finite enumeration for every index. Each article has its own proofs, which are independent of the sample verification programs. AI systems assisted with the research, writing and internal review. There is no independent human referee report."
+keywords:
+  - "flat tori"
+  - "extremal eigenvalues"
+  - "lattice points"
+  - "spectral geometry"
+  - "spectral optimization"
+  - "local maxima"
+  - "spectral multiplicity"
+  - "quadratic forms"
+preferred-citation:
+  type: unpublished
+  title: "Maximal eigenvalues of flat two-tori"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"
