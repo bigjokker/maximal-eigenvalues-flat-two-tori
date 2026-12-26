@@ -1,5 +1,7 @@
 # Maximal eigenvalues of flat two-tori
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25664857.svg)](https://doi.org/10.5281/zenodo.25664857)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 This edition contains two articles. Each has its own complete proofs, and neither depends on the other.
